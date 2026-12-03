@@ -124,9 +124,15 @@ public class App {
                     System.out.printf("Waktu eksekusi      : %.3f ms%n", (selesai - mulai) / 1_000_000.0);
                     return;
                 case 2:
-                    // TODO (Roja): panggil implementasi Quick Sort di sini
-                    System.out.println("Quick Sort belum diimplementasikan.");
-                    break;
+                    QuickSort quick = new QuickSort();
+                    mulai = System.nanoTime();
+                    quick.sort(data);
+                    selesai = System.nanoTime();
+                    System.out.println("\nHasil Quick Sort    : " + ArrayUtil.toString(data));
+                    System.out.println("Jumlah perbandingan : " + quick.getJumlahPerbandingan());
+                    System.out.println("Jumlah pertukaran   : " + quick.getJumlahPertukaran());
+                    System.out.printf("Waktu eksekusi      : %.3f ms%n", (selesai - mulai) / 1_000_000.0);
+                    return;
                 default:
                     System.out.println("Pilihan tidak valid.");
             }
