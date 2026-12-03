@@ -155,7 +155,7 @@ public class App {
                     LiniearSearch linear = new LiniearSearch();
 
                     long mulai = System.nanoTime();
-                    int hasilIndex = linear.search(data, target);
+                    int hasilIndex = LiniearSearch.search(data, target);
                     long selesai = System.nanoTime();
 
                     if (hasilIndex != -1) {
@@ -165,7 +165,7 @@ public class App {
                         System.out.println("Hasil Linear Search : Angka " + target + " tidak ditemukan dalam data.");
                     }
 
-                    System.out.println("Jumlah perbandingan : " + linear.getJumlahPerbandingan());
+                    System.out.println("Jumlah perbandingan : " + LiniearSearch.getJumlahPerbandingan());
                     System.out.printf("Waktu eksekusi      : %.3f ms%n", (selesai - mulai) / 1_000_000.0);
                     break;
                 }

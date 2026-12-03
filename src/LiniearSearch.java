@@ -1,12 +1,10 @@
 public class LiniearSearch {
-    private int jumlahPerbandingan;
-
-    public LiniearSearch() {
-        this.jumlahPerbandingan = 0;
-    }
+    private static int jumlahPerbandingan;
 
     public static int search (int[] arr, int target) {
+        jumlahPerbandingan = 0;
         for (int i = 0; i < arr.length; i++) {
+            jumlahPerbandingan++;
             if (arr[i] == target) {
                 return i;
             }
@@ -14,7 +12,7 @@ public class LiniearSearch {
         return -1;
     }
 
-    public int getJumlahPerbandingan() {
+    public static int getJumlahPerbandingan() {
         return jumlahPerbandingan;
     }
 }
