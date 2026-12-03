@@ -150,8 +150,7 @@ public class App {
                 return;
 
             switch (pilihan) {
-                case 1:
-                    // TODO (Resa): panggil implementasi Linear Search di sini
+                case 1: {
                     int target = bacaInt("Masukkan angka yang dicari: ");
                     LiniearSearch linear = new LiniearSearch();
 
@@ -160,18 +159,18 @@ public class App {
                     long selesai = System.nanoTime();
 
                     if (hasilIndex != -1) {
-                        System.out.println("Hasil Linear Search: Angka " + target + " ditemukan pada indeks " + hasilIndex + " (posisi ke-)" + (hasilIndex + 1));
+                        System.out.println("Hasil Linear Search : Angka " + target + " ditemukan pada indeks "
+                                + hasilIndex + " (posisi ke-" + (hasilIndex + 1) + ")");
                     } else {
-                        System.out.println("Hasil Linear Search : Angka " + target + " tidak ditemukan data.");
+                        System.out.println("Hasil Linear Search : Angka " + target + " tidak ditemukan dalam data.");
                     }
 
                     System.out.println("Jumlah perbandingan : " + linear.getJumlahPerbandingan());
                     System.out.printf("Waktu eksekusi      : %.3f ms%n", (selesai - mulai) / 1_000_000.0);
-                    // System.out.println("Linear Search belum diimplementasikan.");
                     break;
-                case 2:
-                    // TODO (Faiq): panggil implementasi Interpolation Search di sini
-                      java.util.Arrays.sort(data);
+                }
+                case 2: {
+                    java.util.Arrays.sort(data);
 
                     int target = bacaInt("Masukkan angka yang dicari: ");
 
@@ -180,31 +179,16 @@ public class App {
                     long selesai = System.nanoTime();
 
                     if (hasil != -1) {
-                        System.out.println("Data ditemukan pada indeks: " + hasil);
+                        System.out.println(
+                                "Hasil Interpolation Search : Angka " + target + " ditemukan pada indeks " + hasil);
                     } else {
-                        System.out.println("Data tidak ditemukan.");
+                        System.out.println(
+                                "Hasil Interpolation Search : Angka " + target + " tidak ditemukan dalam data.");
                     }
 
-                    System.out.printf("Waktu eksekusi: %.3f ms%n",
-                            (selesai - mulai) / 1_000_000.0);
+                    System.out.printf("Waktu eksekusi      : %.3f ms%n", (selesai - mulai) / 1_000_000.0);
                     break;
-                                default:
-                                    System.out.println("Pilihan tidak valid.");
-                            }
-                        }
-                    }
-
-                    private static int bacaInt(String prompt) {
-                        while (true) {
-                            System.out.print(prompt);
-                            String baris = input.nextLine().trim();
-                            try {
-                                return Integer.parseInt(baris);
-                            } catch (NumberFormatException e) {
-                                System.out.println("Input harus berupa bilangan bulat.");
-                            }
-        }
-    }
+                }
                 default:
                     System.out.println("Pilihan tidak valid.");
             }
