@@ -171,8 +171,40 @@ public class App {
                     break;
                 case 2:
                     // TODO (Faiq): panggil implementasi Interpolation Search di sini
-                    System.out.println("Interpolation Search belum diimplementasikan.");
+                      java.util.Arrays.sort(data);
+
+                    int target = bacaInt("Masukkan angka yang dicari: ");
+
+                    long mulai = System.nanoTime();
+                    int hasil = interpolationsearch.interpolationSearch(data, target);
+                    long selesai = System.nanoTime();
+
+                    if (hasil != -1) {
+                        System.out.println("Data ditemukan pada indeks: " + hasil);
+                    } else {
+                        System.out.println("Data tidak ditemukan.");
+                    }
+
+                    System.out.printf("Waktu eksekusi: %.3f ms%n",
+                            (selesai - mulai) / 1_000_000.0);
                     break;
+                                default:
+                                    System.out.println("Pilihan tidak valid.");
+                            }
+                        }
+                    }
+
+                    private static int bacaInt(String prompt) {
+                        while (true) {
+                            System.out.print(prompt);
+                            String baris = input.nextLine().trim();
+                            try {
+                                return Integer.parseInt(baris);
+                            } catch (NumberFormatException e) {
+                                System.out.println("Input harus berupa bilangan bulat.");
+                            }
+        }
+    }
                 default:
                     System.out.println("Pilihan tidak valid.");
             }
