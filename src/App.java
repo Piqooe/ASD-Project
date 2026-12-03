@@ -124,9 +124,15 @@ public class App {
                     System.out.printf("Waktu eksekusi      : %.3f ms%n", (selesai - mulai) / 1_000_000.0);
                     return;
                 case 2:
-                    // TODO (Roja): panggil implementasi Quick Sort di sini
-                    System.out.println("Quick Sort belum diimplementasikan.");
-                    break;
+                    QuickSort quick = new QuickSort();
+                    mulai = System.nanoTime();
+                    quick.sort(data);
+                    selesai = System.nanoTime();
+                    System.out.println("\nHasil Quick Sort    : " + ArrayUtil.toString(data));
+                    System.out.println("Jumlah perbandingan : " + quick.getJumlahPerbandingan());
+                    System.out.println("Jumlah pertukaran   : " + quick.getJumlahPertukaran());
+                    System.out.printf("Waktu eksekusi      : %.3f ms%n", (selesai - mulai) / 1_000_000.0);
+                    return;
                 default:
                     System.out.println("Pilihan tidak valid.");
             }
@@ -146,7 +152,22 @@ public class App {
             switch (pilihan) {
                 case 1:
                     // TODO (Resa): panggil implementasi Linear Search di sini
-                    System.out.println("Linear Search belum diimplementasikan.");
+                    int target = bacaInt("Masukkan angka yang dicari: ");
+                    LiniearSearch linear = new LiniearSearch();
+
+                    long mulai = System.nanoTime();
+                    int hasilIndex = linear.search(data, target);
+                    long selesai = System.nanoTime();
+
+                    if (hasilIndex != -1) {
+                        System.out.println("Hasil Linear Search: Angka " + target + " ditemukan pada indeks " + hasilIndex + " (posisi ke-)" + (hasilIndex + 1));
+                    } else {
+                        System.out.println("Hasil Linear Search : Angka " + target + " tidak ditemukan data.");
+                    }
+
+                    System.out.println("Jumlah perbandingan : " + linear.getJumlahPerbandingan());
+                    System.out.printf("Waktu eksekusi      : %.3f ms%n", (selesai - mulai) / 1_000_000.0);
+                    // System.out.println("Linear Search belum diimplementasikan.");
                     break;
                 case 2:
                     // TODO (Faiq): panggil implementasi Interpolation Search di sini
